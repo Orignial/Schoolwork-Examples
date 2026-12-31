@@ -18,7 +18,7 @@ void clear_terminal();
 int validate(float i);
 static void flush_input(void);
 
-int main() //So this is where it all began
+int main()
 {
     int decimals = 2; //Number of decimal places used for every result (0 - 4)
 
@@ -142,19 +142,19 @@ while(1){ //Forever Loop
         int nResistors;
         float rValue, rTotal = 0.0;
 
-        clear_terminal();//Clear it again baby
+        clear_terminal();//Clear it again
         printf("RT = R1 + R2 + R3 + ....\n");//Print that out so the user knows what the formula is
         do{printf("How many Resistors in Series: "); //Always gotta pop the questions
         while(scanf(" %i", &nResistors) != 1){//Validate it
-            printf("Enter a valid number of Resistors: ");//Nuh uh that wrong follow the prompt
+            printf("Enter a valid number of Resistors: ");//error code for wrong numbers
             flush_input();//flush that
         }
         }
-        while(validate(nResistors) != 0); //Validate, Validate baby
+        while(validate(nResistors) != 0); //Validate
         for(int i = 1; i <=nResistors; i++){//For loop to ask for the value of each resistor and add it to the total resistance
             do{printf("Enter Resistor %i value (Ohm): ", i);
             while(scanf("%f", &rValue) != 1){
-                printf("Enter a valid resistance: "); //seriously follow the prompt
+                printf("Enter a valid resistance: "); //follow the prompt
                 flush_input();
             }
             }
@@ -171,30 +171,30 @@ while(1){ //Forever Loop
     //Option 3 - Parallel Resistor Calculator
     case 3:{
 
-        //You know the drill, initialize those variables
+        //initialize those variables
         int nResistors;
         float rValue, rTotal = 0.0;
         
         clear_terminal();//Clear it too!
-        printf("RT =  1 / R1 + 1 / R2 + 1 / R3 + ....\n");//Formula fho sho
+        printf("RT =  1 / R1 + 1 / R2 + 1 / R3 + ....\n");//Formula
         do{printf("How many Resistors in Parallel: ");
             while(scanf(" %i", &nResistors) != 1){
-                printf("Enter a valid number of resistors: ");//This is like the 5th time I've said this but seriously follow the prompt
-                flush_input();//spin it round and round and flush it down the drain
+                printf("Enter a valid number of resistors: ");//follow the prompt
+                flush_input();//flush buffer
             }
         }
         while(validate(nResistors) != 0 ); //When the input is valid itll break the loop
         for(int i = 1; i <=nResistors; i++){//For loop add those values up
             do{printf("Enter Resistor %i value (Ohm): ", i);
             while(scanf("%f", &rValue) != 1){
-                printf("Enter a valid resistor value: "); //And here we are again, follow the prompt
+                printf("Enter a valid resistor value: "); //follow the prompt
                 flush_input();
             }}
             while(validate(rValue) != 0);
             rTotal = rTotal + 1/rValue;
         }
         rTotal = 1 / rTotal; //Math to calculate total resistance
-        //Then print it out nice for me
+        //Then print it out nice
         printf("\n" LINE "\n");
         printf("Total Resistance = " GREEN "%.*f Ohm(s)" RESET "\n", decimals, rTotal); //Units
         printf(LINE "\n\n");
@@ -207,18 +207,18 @@ while(1){ //Forever Loop
         char POption;
         float Power, Voltage, Current;
 
-        //Do while away with all my problems(ask the user what they want to calculate until they input a valid option)
+        //ask the user what they want to calculate until they input a valid option
         do{
             printf("Power Formula: P = V * I\n");
             printf("What value do you want to compute (P/V/I): ");scanf(" %c", &POption);
         }
         while(POption != 'P' && POption != 'p' && POption != 'V' && POption != 'v'&& POption != 'I'&& POption != 'i'); //Make sure its an option!
-        if(POption == 'P' || POption == 'p'){ //UNLIMITED POWAHHHHHHHHHHHH
+        if(POption == 'P' || POption == 'p'){
             clear_terminal();
             do{printf("Enter Voltage (V): ");//The same stuff again as ohm's law but with power instead
             while(scanf(" %f", &Voltage) != 1){
-                printf("Enter a valid voltage: ");//You probavbly got it by now?
-                flush_input();//Flush that input!
+                printf("Enter a valid voltage: ");
+                flush_input();//Flush invalid inputs
             }
             }
             while(validate(Voltage) != 0);//Make sure voltage is greater than 0
